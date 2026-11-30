@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#100b17">
+  <title>LDT | Birthday Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--wine:#671326;--wine2:#a3233d;--gold:#d7b66e;--gold2:#f5e5b5;--cream:#fff9eb;--muted:#c9bdac}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;font-family:'Montserrat',Arial,sans-serif;background:#090811}
+    body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 43%,#352039 0,#21172b 36%,#100c18 76%,#090811 100%)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#d9bd7810 1px,transparent 1px),linear-gradient(90deg,#d9bd7810 1px,transparent 1px);background-size:62px 62px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)}
+    .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(100px);opacity:.18}.ambient:before{width:440px;height:440px;background:#a12b47;left:-180px;top:24%}.ambient:after{width:480px;height:480px;background:#b18a43;right:-220px;top:10%;opacity:.12}
+    .page{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(22px,4vh,35px) 18px 28px}
+    .brand{font-size:11px;letter-spacing:7px;font-weight:600;color:var(--gold2);text-transform:uppercase}.brand-mark{display:flex;align-items:center;gap:13px;margin:14px auto 22px}.brand-mark i{display:block;width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.brand-mark i:last-child{transform:scaleX(-1)}.brand-mark b{font:400 18px 'Cormorant Garamond',serif;color:var(--gold)}
+    .eyebrow{font-size:9px;letter-spacing:5px;color:#d9c89f;text-transform:uppercase;margin:0 0 12px}.headline{font:500 clamp(46px,8vw,82px)/.88 'Cormorant Garamond',serif;letter-spacing:1px;color:var(--gold2);margin:0;text-shadow:0 8px 35px #0009}.headline span{display:block;font:500 .22em 'Montserrat',sans-serif;letter-spacing:clamp(4px,1.5vw,9px);color:#f9edcf;margin-top:19px}
+    .recipient{font:500 clamp(24px,4vw,34px) 'Cormorant Garamond',serif;color:#fff5dc;margin:20px 0 4px}
+    .department{font-size:10px;letter-spacing:3px;color:#d7b66e;text-transform:uppercase;margin:0 0 10px;min-height:14px}
+    .intro{font-size:11px;color:#c9c1c7;letter-spacing:.25px;line-height:1.9;margin:0;max-width:470px}
+    .scene-wrap{position:relative;width:min(760px,100%);height:clamp(330px,45vh,440px);margin:4px auto 0}.scene-wrap:before{content:"";position:absolute;left:50%;top:53%;width:min(440px,75vw);height:210px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#b47a3b35 0%,#7a315322 42%,transparent 72%);filter:blur(22px)}
+    #giftCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none;z-index:2}#giftCanvas:active{cursor:grabbing}
+    .scene-ring{position:absolute;left:50%;top:52%;width:clamp(240px,60vw,320px);height:clamp(240px,60vw,320px);transform:translate(-50%,-50%);border:1px solid #e3c77b28;border-radius:50%;box-shadow:0 0 70px #d7b66e10,inset 0 0 50px #d7b66e0c;pointer-events:none;z-index:1}.scene-ring:before,.scene-ring:after{content:"";position:absolute;inset:17px;border:1px solid #e3c77b1a;border-radius:50%}.scene-ring:after{inset:36px}
+    .scene-caption{position:absolute;left:0;right:0;bottom:10px;pointer-events:none;z-index:3}.gift-hint{font-size:10px;letter-spacing:2.6px;color:#e9d9b6;text-transform:uppercase;animation:breathe 2.4s ease-in-out infinite}.gift-hint strong{color:var(--gold2);font-weight:600}.drag-note{font-size:8px;letter-spacing:1.8px;color:#a89aa7;margin-top:8px;text-transform:uppercase}@keyframes breathe{50%{opacity:.48}}
+    .footer-note{font-size:9px;letter-spacing:2px;color:#9e91a0;margin-top:4px;text-transform:uppercase}.audio-control{margin-top:16px;border:1px solid #d9bd7866;background:#ffffff08;color:#f2dfae;padding:10px 20px;border-radius:30px;font:500 9px 'Montserrat',sans-serif;letter-spacing:1.7px;cursor:pointer;transition:.25s}.audio-control:hover{background:#d9bd7820;border-color:#e8d29a}
+    .modal{position:fixed;z-index:20;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#080611df;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}.modal.show{display:flex;animation:fadeIn .5s ease}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .letter{position:relative;width:min(650px,100%);max-height:min(88dvh,820px);overflow:auto;background:linear-gradient(145deg,#fffdf8,#f3ead7);color:#293044;padding:47px clamp(23px,6vw,64px) 40px;border:1px solid #d6b66e;box-shadow:0 35px 110px #000b,0 0 0 8px #d7b66e0c}.letter:before{content:"";position:absolute;inset:10px;border:1px solid #c8a55b65;pointer-events:none}.letter-top{font-size:8px;letter-spacing:5px;color:#99783d;text-transform:uppercase}.letter-rule{width:70px;height:1px;background:#c4a15a;margin:19px auto 22px}.letter h2{font:600 clamp(36px,6vw,46px) 'Cormorant Garamond',serif;color:#9c7837;margin:0 0 4px}.letter h3{font:500 clamp(20px,4vw,24px) 'Cormorant Garamond',serif;color:#293044;margin:0 0 24px}.greeting-copy{white-space:pre-line;text-align:left;line-height:2;color:#4a5266;font-size:13px;margin:0 auto;max-width:490px}.letter-sign{font:600 14px 'Cormorant Garamond',serif;letter-spacing:1px;color:#9b783a;margin-top:25px}.close{position:absolute;right:18px;top:13px;border:0;background:transparent;color:#8b7549;font-size:26px;cursor:pointer;z-index:2}.seal{width:44px;height:44px;border:1px solid #c6a35e;border-radius:50%;display:grid;place-items:center;color:#a17b37;font-size:18px;margin:23px auto 0}
+    .confetti{position:fixed;z-index:30;top:-15px;width:7px;height:12px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.2}}
+    .fallback-gift{display:none;position:absolute;left:50%;top:48%;width:180px;height:160px;transform:translate(-50%,-50%);filter:drop-shadow(0 25px 22px #0009);cursor:pointer;z-index:3}.fallback-gift .box{position:absolute;left:15px;top:54px;width:150px;height:100px;background:linear-gradient(120deg,#641124,#b52d46 55%,#641124);border:1px solid var(--gold);box-shadow:inset 0 0 25px #fff2}.fallback-gift .box:after{content:"";position:absolute;left:63px;top:0;width:24px;height:100%;background:linear-gradient(90deg,#a47731,#fff0b7,#a47731)}.fallback-gift .lid{position:absolute;left:4px;top:39px;width:172px;height:27px;background:linear-gradient(120deg,#8e1a30,#d24a5c,#7b1428);border:1px solid var(--gold);transform-origin:10% 100%;transition:1s}.fallback-gift.open .lid{transform:translate(-8px,-65px) rotate(-35deg)}
+    @media(max-width:600px){.page{padding-top:24px}.scene-wrap{height:345px;margin-top:2px}.scene-ring{width:255px;height:255px}.scene-caption{bottom:2px}.headline{font-size:54px}.brand-mark{margin-bottom:18px}.letter{padding-top:40px}.letter h2{font-size:38px}.greeting-copy{font-size:12px}.footer-note{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="page">
+    <div class="brand">LDT GROUP</div>
+    <div class="brand-mark"><i></i><b>✦</b><i></i></div>
+    <p class="eyebrow">A special celebration for you</p>
+    <h1 class="headline">Happy Birthday<span>CELEBRATE YOUR DAY</span></h1>
+    <p class="recipient" id="uiEmployeeName">Quý Anh/Chị</p>
+    <p class="department" id="uiDepartment"></p>
+    <p class="intro">Một ngày đặc biệt – một món quà dành riêng cho bạn.<br>Hãy chạm vào hộp quà và khám phá lời chúc từ đại gia đình LDT.</p>
+    <section class="scene-wrap" aria-label="Hộp quà sinh nhật 3D">
+      <div class="scene-ring"></div>
+      <canvas id="giftCanvas" tabindex="0" aria-label="Chạm để mở hộp quà sinh nhật 3D"></canvas>
+      <div class="fallback-gift" id="fallbackGift"><div class="box"></div><div class="lid"></div></div>
+      <div class="scene-caption">
+        <div class="gift-hint"><strong>✦</strong> Chạm vào món quà để mở <strong>✦</strong></div>
+        <div class="drag-note">Bạn có thể kéo để xoay hộp quà</div>
+      </div>
+    </section>
+    <div class="footer-note">WITH LOVE &amp; APPRECIATION · <span id="uiCompanyFooter">CÔNG TY CỔ PHẦN LDT</span></div>
+    <button class="audio-control" id="musicButton" onclick="toggleMusic()">♫ &nbsp; BẬT / TẮT NHẠC</button>
+  </main>
+
+  <div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" onclick="if(event.target===this)closeLetter()">
+    <article class="letter">
+      <button class="close" aria-label="Đóng thư" onclick="closeLetter()">×</button>
+      <div class="letter-top">A MESSAGE FROM LDT</div><div class="letter-rule"></div>
+      <h2 id="letterTitle">Happy Birthday!</h2>
+      <h3 id="modalEmployeeName">Quý Anh/Chị</h3>
+      <div class="greeting-copy" id="modalGreetingCopy"></div>
+      <div class="seal">✦</div>
+      <div class="letter-sign" id="modalCompanySign">CÔNG TY CỔ PHẦN LDT</div>
+    </article>
+  </div>
+
+  <audio id="birthdayMusic" preload="none" loop></audio>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    // =========================================================================
+    // 1. NHẬN DỮ LIỆU CÁ NHÂN HÓA TỪ URL DO APPS SCRIPT GỬI SANG
+    // =========================================================================
+    const params = new URLSearchParams(window.location.search);
+    const employeeName = (params.get('name') || 'Quý Anh/Chị').trim();
+    const department = (params.get('dept') || '').trim();
+    const companyName = (params.get('company') || 'CÔNG TY CỔ PHẦN LDT').trim();
+    const musicUrl = (params.get('music') || '').trim();
+
+    const defaultGreeting =
+      `Thân gửi ${employeeName},\n\n` +
+      `Nhân dịp sinh nhật, Công ty Cổ phần LDT gửi đến bạn những lời chúc tốt đẹp và chân thành nhất.\n\n` +
+      `Chúc bạn tuổi mới luôn mạnh khỏe, hạnh phúc, tràn đầy năng lượng và gặt hái nhiều thành công trong công việc cũng như cuộc sống.\n\n` +
+      `Cảm ơn bạn đã luôn đồng hành, đóng góp và cùng xây dựng những giá trị tốt đẹp cho đại gia đình LDT.\n\n` +
+      `Chúc bạn có một ngày sinh nhật thật vui vẻ, ấm áp và ý nghĩa!\n\n` +
+      `Trân trọng,\n${companyName}`;
+
+    const greetingContent = (params.get('msg') || defaultGreeting).trim();
+
+    document.title = `LDT | Chúc mừng sinh nhật ${employeeName}`;
+    document.getElementById('uiEmployeeName').textContent = employeeName;
+    document.getElementById('modalEmployeeName').textContent = employeeName;
+    document.getElementById('uiCompanyFooter').textContent = companyName;
+    document.getElementById('modalCompanySign').textContent = companyName;
+    document.getElementById('modalGreetingCopy').textContent = greetingContent;
+
+    const deptEl = document.getElementById('uiDepartment');
+    if (department) {
+      deptEl.textContent = department;
+    } else {
+      deptEl.style.display = 'none';
+    }
+
+    const audioEl = document.getElementById('birthdayMusic');
+    if (musicUrl) {
+      audioEl.src = musicUrl;
+    }
+
+    // =========================================================================
+    // 2. KHỞI TẠO HỘP QUÀ 3D (GIỮ NGUYÊN THIẾT KẾ GỐC)
+    // =========================================================================
+    const canvas = document.getElementById('giftCanvas');
+    const wrap = document.querySelector('.scene-wrap');
+    let scene, camera, renderer, root, lidPivot, bowGroup, innerLight;
+    let opened = false, dragging = false, downX = 0, downY = 0;
+    let rotY = -0.42, rotX = -0.12, targetY = -0.42, targetX = -0.12;
+    let openProgress = 0, openTarget = 0;
+
+    const clock = new THREE.Clock();
+    const gold = new THREE.MeshStandardMaterial({ color: 0xd7b66e, metalness: 0.82, roughness: 0.24 });
+    const goldBright = new THREE.MeshStandardMaterial({ color: 0xf5e5b5, metalness: 0.72, roughness: 0.2 });
+    const wine = new THREE.MeshStandardMaterial({ color: 0x79172b, metalness: 0.28, roughness: 0.27 });
+    const wineLight = new THREE.MeshStandardMaterial({ color: 0xa92740, metalness: 0.32, roughness: 0.24 });
+
+    function box(parent, w, h, d, mat, x, y, z) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    function createBow(parent) {
+      const loopMat = goldBright;
+      for (let s of [-1, 1]) {
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(s * 0.25, 0.25, 0.03),
+          new THREE.Vector3(s * 0.53, 0.27, 0),
+          new THREE.Vector3(s * 0.48, 0.03, -0.02),
+          new THREE.Vector3(0, 0, 0)
+        ]);
+        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.045, 10, false), loopMat);
+        mesh.castShadow = true;
+        parent.add(mesh);
+      }
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), goldBright);
+      knot.scale.set(1, 0.78, 0.85);
+      knot.castShadow = true;
+      parent.add(knot);
+      for (let s of [-1, 1]) {
+        const tail = box(parent, 0.12, 0.38, 0.045, gold, s * 0.13, -0.19, 0);
+        tail.rotation.z = s * -0.22;
+      }
+    }
+
+    function init() {
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x171020, 0.035);
+      camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(5.1, 3.6, 7.8);
+      camera.lookAt(0, 1.15, 0);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      scene.add(new THREE.HemisphereLight(0xffe8c5, 0x241226, 2.05));
+      const key = new THREE.DirectionalLight(0xffe7b7, 4.1);
+      key.position.set(-3, 7, 5);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.left = -5;
+      key.shadow.camera.right = 5;
+      key.shadow.camera.top = 5;
+      key.shadow.camera.bottom = -5;
+      scene.add(key);
+
+      const rim = new THREE.PointLight(0xd94b66, 22, 12);
+      rim.position.set(3, 3, 1);
+      scene.add(rim);
+
+      const back = new THREE.PointLight(0xffd88b, 17, 10);
+      back.position.set(-3, 2, -3);
+      scene.add(back);
+
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(5, 80),
+        new THREE.MeshStandardMaterial({ color: 0x201526, metalness: 0.32, roughness: 0.56 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.055;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const disk = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.7, 1.85, 0.12, 96),
+        new THREE.MeshStandardMaterial({ color: 0x3b2030, metalness: 0.58, roughness: 0.32 })
+      );
+      disk.position.y = 0.02;
+      disk.receiveShadow = true;
+      disk.castShadow = true;
+      scene.add(disk);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.012, 8, 120), gold);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.09;
+      scene.add(ring);
+
+      root = new THREE.Group();
+      root.position.y = 0.12;
+      scene.add(root);
+
+      box(root, 2.18, 1.72, 1.82, wine, 0, 1.02, 0);
+      box(root, 2.20, 0.055, 1.84, gold, 0, 0.17, 0);
+      box(root, 2.22, 0.045, 1.86, gold, 0, 1.88, 0);
+      box(root, 0.25, 1.72, 1.845, goldBright, 0, 1.02, 0.012);
+      box(root, 0.25, 1.72, 0.055, gold, 0, 1.02, 0.92);
+      box(root, 0.25, 1.72, 0.055, gold, 0, 1.02, -0.92);
+
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xd5b56d, metalness: 0.7, roughness: 0.32 });
+      for (const y of [0.34, 1.70]) box(root, 1.9, 0.018, 0.018, frameMat, 0, y, 0.925);
+      for (const x of [-0.95, 0.95]) box(root, 0.018, 1.36, 0.018, frameMat, x, 1.02, 0.925);
+
+      lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 1.91, -0.87);
+      root.add(lidPivot);
+
+      box(lidPivot, 2.32, 0.30, 2.00, wineLight, 0, 0.15, 0.87);
+      box(lidPivot, 2.34, 0.035, 2.02, gold, 0, 0.30, 0.87);
+      box(lidPivot, 0.27, 0.31, 2.02, goldBright, 0, 0.15, 0.87);
+
+      const topFrame = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.018, 1.52), gold);
+      topFrame.position.set(0, 0.32, 0.87);
+      lidPivot.add(topFrame);
+
+      const topInner = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.012, 1.40), wine);
+      topInner.position.set(0, 0.334, 0.87);
+      lidPivot.add(topInner);
+
+      bowGroup = new THREE.Group();
+      bowGroup.position.set(0, 0.47, 0.87);
+      lidPivot.add(bowGroup);
+      createBow(bowGroup);
+
+      box(root, 1.96, 0.08, 1.62, gold, 0, 1.87, 0);
+
+      innerLight = new THREE.PointLight(0xffd77e, 0, 5);
+      innerLight.position.set(0, 2.35, 0);
+      root.add(innerLight);
+
+      const particles = new THREE.Group();
+      scene.add(particles);
+      for (let i = 0; i < 46; i++) {
+        const p = new THREE.Mesh(
+          new THREE.SphereGeometry(0.012 + Math.random() * 0.018, 8, 8),
+          i % 3 === 0 ? goldBright : gold
+        );
+        const a = Math.random() * Math.PI * 2;
+        const r = 1.8 + Math.random() * 1.3;
+        p.position.set(Math.cos(a) * r, 0.35 + Math.random() * 3, Math.sin(a) * r);
+        p.userData = { phase: Math.random() * 6.28, baseY: p.position.y };
+        particles.add(p);
+      }
+      scene.userData.particles = particles;
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      let isPointerDown = false;
+      canvas.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        dragging = false;
+        downX = e.clientX;
+        downY = e.clientY;
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - downX;
+        const dy = e.clientY - downY;
+        if (Math.abs(dx) + Math.abs(dy) > 4) dragging = true;
+        if (dragging) {
+          targetY += dx * 0.006;
+          targetX = Math.max(-0.42, Math.min(0.28, targetX + dy * 0.004));
+          downX = e.clientX;
+          downY = e.clientY;
+        }
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        canvas.releasePointerCapture?.(e.pointerId);
+        if (!dragging) openGift();
+        setTimeout(() => { dragging = false; }, 80);
+      });
+
+      animate();
+    }
+
+    function resize() {
+      if (!renderer || !wrap) return;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const zoom = w < 420 ? 1.15 : 1.0;
+      camera.position.set(5.1 * zoom, 3.6 * zoom, 7.8 * zoom);
+      camera.lookAt(0, 1.15, 0);
+      camera.updateProjectionMatrix();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      if (root) {
+        rotY += (targetY - rotY) * 0.055;
+        rotX += (targetX - rotX) * 0.055;
+        root.rotation.y = rotY + Math.sin(t * 0.45) * 0.025;
+        root.rotation.x = rotX;
+        root.position.y = 0.12 + Math.sin(t * 1.25) * 0.035;
+        openProgress += (openTarget - openProgress) * 0.055;
+        lidPivot.rotation.x = -openProgress * 1.72;
+        lidPivot.position.y = 1.91 + openProgress * 0.12;
+        bowGroup.rotation.z = Math.sin(t * 1.2) * 0.025;
+        innerLight.intensity = openProgress * 28;
+        scene.userData.particles.children.forEach((p, i) => {
+          p.position.y = p.userData.baseY + Math.sin(t * 0.8 + p.userData.phase) * 0.12;
+          p.rotation.y = t * 0.25 + i;
+        });
+      }
+      renderer.render(scene, camera);
+    }
+
+    function openGift() {
+      if (opened) {
+        document.getElementById('letterModal').classList.add('show');
+        return;
+      }
+      opened = true;
+      openTarget = 1;
+      playMusic();
+      makeConfetti();
+      setTimeout(() => {
+        document.getElementById('letterModal').classList.add('show');
+      }, 1150);
+    }
+
+    function makeConfetti() {
+      const colors = ['#f3df9e', '#d4ad5c', '#fff4d4', '#b88c43', '#9f2938'];
+      for (let i = 0; i < 100; i++) {
+        const c = document.createElement('i');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (3 + Math.random() * 3) + 's';
+        c.style.animationDelay = (Math.random() * 0.8) + 's';
+        c.style.setProperty('--drift', (Math.random() * 260 - 130) + 'px');
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }
+    }
+
+    let audioCtx = null, musicPlaying = false, musicTimer = null;
+    const notes = [
+      [261.63, .35], [261.63, .15], [293.66, .5], [261.63, .5], [349.23, .5], [329.63, 1.0],
+      [261.63, .35], [261.63, .15], [293.66, .5], [261.63, .5], [392.00, .5], [349.23, 1.0],
+      [261.63, .35], [261.63, .15], [523.25, .5], [440.00, .5], [349.23, .5], [329.63, .5], [293.66, 1.0],
+      [466.16, .35], [466.16, .15], [440.00, .5], [349.23, .5], [392.00, .5], [349.23, 1.2]
+    ];
+
+    function playSynthBirthday() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicPlaying = true;
+      const btn = document.getElementById('musicButton');
+      if (btn) btn.innerHTML = '♫ &nbsp; TẮT NHẠC CHÚC MỪNG';
+      let idx = 0;
+      function step() {
+        if (!musicPlaying) return;
+        const [freq, dur] = notes[idx];
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 0.95);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+        idx = (idx + 1) % notes.length;
+        musicTimer = setTimeout(step, dur * 620);
+      }
+      step();
+    }
+
+    function stopSynthBirthday() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      const btn = document.getElementById('musicButton');
+      if (btn) btn.innerHTML = '♫ &nbsp; BẬT NHẠC CHÚC MỪNG';
+    }
+
+    function playMusic() {
+      const a = document.getElementById('birthdayMusic');
+      if (a && a.getAttribute('src')) {
+        a.volume = 0.35;
+        a.play().catch(() => playSynthBirthday());
+        return;
+      }
+      if (!musicPlaying) playSynthBirthday();
+    }
+
+    window.toggleMusic = function () {
+      const a = document.getElementById('birthdayMusic');
+      if (a && a.getAttribute('src')) {
+        if (a.paused) a.play().catch(() => {});
+        else a.pause();
+        return;
+      }
+      if (musicPlaying) stopSynthBirthday();
+      else playSynthBirthday();
+    };
+
+    window.closeLetter = function () {
+      document.getElementById('letterModal').classList.remove('show');
+    };
+    window.openGift = openGift;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.closeLetter();
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === canvas) {
+        e.preventDefault();
+        openGift();
+      }
+    });
+
+    try {
+      init();
+    } catch (err) {
+      console.warn('3D scene unavailable; using fallback', err);
+      canvas.style.display = 'none';
+      const f = document.getElementById('fallbackGift');
+      f.style.display = 'block';
+      f.addEventListener('click', () => {
+        if (opened) {
+          document.getElementById('letterModal').classList.add('show');
+          return;
+        }
+        opened = true;
+        f.classList.add('open');
+        playMusic();
+        makeConfetti();
+        setTimeout(() => document.getElementById('letterModal').classList.add('show'), 900);
+      });
+    }
+  </script>
+</body>
+</html>
